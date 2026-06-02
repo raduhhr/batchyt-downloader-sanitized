@@ -1,0 +1,32 @@
+# Local downloader state and secrets
+downloads/
+logs/
+state/
+archive.txt
+cookies.txt
+.env
+.batch-yt-downloader.json
+
+# Python/build caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+.venv-*/
+.venv-gui/
+
+# Generated GUI/release outputs
+.generated/
+build/
+dist/
+batchyt-dist/
+*.spec
+tools/bin/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

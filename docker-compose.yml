@@ -1,0 +1,32 @@
+x-downloader-base: &downloader-base
+  build:
+    context: .
+    dockerfile: Dockerfile
+  environment:
+    PLAYLIST_URL: "${PLAYLIST_URL:-https://www.youtube.com/watch?v=TFWXqLSr4ZM}"
+    PLAYLIST_DIR_NAME: "${PLAYLIST_DIR_NAME:-}"
+    COOKIES_MODE: "${COOKIES_MODE:-auto}"
+    COOKIES_FILE: "${COOKIES_FILE:-/app/cookies.txt}"
+    BROWSER_NAME: "${BROWSER_NAME:-brave}"
+    BROWSER_PROFILE: "${BROWSER_PROFILE:-Default}"
+    JS_RUNTIMES: "${JS_RUNTIMES:-auto}"
+    MAX_DURATION: "${MAX_DURATION:-14400}"
+    CONCURRENT_FRAGMENTS: "${CONCURRENT_FRAGMENTS:-3}"
+    MEDIA_FORMAT: "${MEDIA_FORMAT:-mp3}"
+    AUDIO_QUALITY: "${AUDIO_QUALITY:-0}"
+    TAG_MODE: "${TAG_MODE:-incremental}"
+    KEEP_CONTAINER_ALIVE: "${KEEP_CONTAINER_ALIVE:-0}"
+  init: true
+  restart: "no"
+  volumes:
+    - ./:/app
+
+services:
+  downloader:
+    <<: *downloader-base
+
+  console:
+    <<: *downloader-base
+    command: ["--idle"]
+    stdin_open: true
+    tty: true

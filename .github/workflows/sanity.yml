@@ -1,0 +1,31 @@
+name: Sanity
+
+on:
+  push:
+    branches:
+      - main
+      - master
+      - "codex/**"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-compile:
+    name: Python compile
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile Python sources
+        shell: pwsh
+        run: python -m py_compile batch_yt_downloader.py batch_yt_qt.py batch_yt_tui.py tag_album_from_folder.py tools/generate-assets.py
